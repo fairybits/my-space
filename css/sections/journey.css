@@ -1,0 +1,41 @@
+/* experiência: texto ao lado dos cartões de cargos */
+
+.job .card__button {
+  font: 700 1.15rem / 1.25 var(--font-display);
+}
+
+.journey {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.job__star {
+  font-style: normal;
+  color: var(--color-rose);
+  transition: transform 0.4s ease;
+}
+
+.job:hover .job__star, .job.is-open .job__star {
+  transform: rotate(90deg) scale(1.15);
+}
+
+.card__details .job__company {
+  color: var(--color-text);
+}
+
+@media (max-width: 760px) {
+  .journey {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (hover: hover) {
+  .job:hover .card__details {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+}

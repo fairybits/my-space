@@ -1,0 +1,204 @@
+/* animações e entrada suave dos blocos */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+  transition-delay: calc(var(--i, 0) * 0.15s);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes nebula-drift {
+  to {
+    transform: translate3d(-3%, 2%, 0) scale(1.12);
+  }
+}
+
+@keyframes dust-float {
+  0%, 100% {
+    opacity: 0.1;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes iris-shift {
+  to {
+    background-position: 300% 0;
+  }
+}
+
+@keyframes bloom {
+  0%, 100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes sun-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sun-pulse {
+  0%, 100% {
+    opacity: 0.22;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes spark-fly {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.2) rotate(0deg);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(calc(var(--dx) * 0.45), calc(var(--dy) * 0.45)) scale(1.1) rotate(90deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.3) rotate(220deg);
+  }
+}
+
+@keyframes ring-expand {
+  from {
+    opacity: 0.9;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(5);
+  }
+}
+
+@keyframes trail-march {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+@keyframes star-twinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes dot-one {
+  0%, 33% {
+    opacity: 0;
+  }
+  34%, 100% {
+    opacity: 1;
+  }
+}
+
+@keyframes dot-two {
+  0%, 66% {
+    opacity: 0;
+  }
+  67%, 100% {
+    opacity: 1;
+  }
+}
+
+@keyframes bar-load {
+  0% {
+    transform: scaleX(0.05);
+  }
+  70%, 100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes screen-glow {
+  0%, 100% {
+    filter: hue-rotate(0deg) brightness(1);
+  }
+  50% {
+    filter: hue-rotate(25deg) brightness(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cosmos__nebula,
+  .dust,
+  .moon-wrap.is-lit .moon-lit,
+  .moon-wrap.is-lit .moon-halo,
+  .pc__bar,
+  .sun__rays,
+  .sun__glow,
+  .trail__path,
+  .pc__spark,
+  .pc__dot,
+  .pc__cursor,
+  .pc__screen,
+  .loadbar__fill {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .loadbar__fill {
+    transition: none;
+  }
+
+  .spark, .spark-ring {
+    display: none;
+  }
+
+  .dust {
+    opacity: 0.4;
+  }
+
+  .cosmos__nebula {
+    transition: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .card, .job__star, .card__details, .course__chevron {
+    transition: none;
+  }
+}
